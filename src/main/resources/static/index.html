@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Appointment</title>
+</head>
+<body>
+    <h2>Patient Registration</h2>
+    <input type="text" id="regName" placeholder="Name">
+    <input type="password" id="regPassword" placeholder="Password">
+    <button onclick="registerPatient()">Register</button>
+
+    <h2>Patient Login</h2>
+    <input type="text" id="loginName" placeholder="Name">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="loginPatient()">Login</button>
+
+    <h2>Book Appointment</h2>
+    Patient ID: <input type="number" id="patientId"><br>
+    Doctor Name: <input type="text" id="doctorName"><br>
+    Appointment Time: <input type="datetime-local" id="appointmentTime"><br>
+    <button onclick="bookAppointment()">Book Appointment</button>
+
+    <h2>All Patients</h2>
+    <button onclick="listPatients()">Show Patients</button>
+    <ul id="patientList"></ul>
+
+    <h3 id="response"></h3>
+
+<script>
+const baseUrl = '/patients';
+
+async function registerPatient() {
+    const name = document.getElementById('regName').value;
+    const password = document.getElementById('regPassword').value;
+    const res = await fetch(`${baseUrl}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, password })
+    });
+    const data = await res.json();
+    document.getElementById('response').innerText = `Registered: ${data.name} (ID: ${data.id})`;
+}
+
+async function loginPatient() {
+    const name = document.getElementById('loginName').value;
+    const password = document.getElementById('loginPassword').value;
+    const res = await fetch(`${baseUrl}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, password })
+    });
+    const data = await res.text();
+    document.getElementById('response').innerText = data;
+}
+
+async function bookAppointment() {
+    const id = document.getElementById('patientId').value;
+    const doctorName = document.getElementById('doctorName').value;
+    const appointmentTime = document.getElementById('appointmentTime').value;
+    const res = await fetch(`${baseUrl}/book`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, doctorName, appointmentTime })
+    });
+    const data = await res.text();
+    document.getElementById('response').innerText = data;
+}
+
+async function listPatients() {
+    const res = await fetch(baseUrl);
+    const data = await res.json();
+    const list = document.getElementById('patientList');
+    list.innerHTML = '';
+    data.forEach(p => {
+        list.innerHTML += `<li>${p.id}: ${p.name} - Doctor: ${p.doctorName || 'N/A'}, Appointment: ${p.appointmentTime || 'N/A'}</li>`;
+    });
+}
+</script>
+</body>
+</html>

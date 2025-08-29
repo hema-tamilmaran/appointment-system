@@ -1,0 +1,41 @@
+### Get all patients
+GET http://localhost:8080/patients
+Accept: application/json
+
+###
+
+### Register a new patient
+POST http://localhost:8080/patients/register
+Content-Type: application/json
+
+{
+  "name": "Kavitha",
+  "password": "12345"
+}
+
+###
+
+### Login a patient
+POST http://localhost:8080/patients/login
+Content-Type: application/json
+
+{
+  "name": "Kavitha",
+  "password": "12345"
+}
+
+### Register a new patient
+POST http://localhost:8080/patients/register
+Content-Type: application/json
+
+{
+  "name": "Ravi",
+  "password": "abcd"
+}
+
+### Get all patients
+GET http://localhost:8080/patients
+
+### Login patient
+POST http://localhost:8080/patients/login
+Content-Type:
